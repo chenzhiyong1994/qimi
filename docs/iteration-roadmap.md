@@ -1,6 +1,6 @@
 # Android 首版迭代路线
 
-本路线把 [产品方案](product-plan.md) F01–F08 拆成可独立验证的任务。Android 工程已建立，当前推进 E0.1 与 S1；实际产出和证据见[项目状态](project-status.md)。本路线不自动发起 Goal、聊天或开发任务。
+本路线把 [产品方案](product-plan.md) F01–F08 拆成可独立验证的任务。路线定义增量的结果、依赖和验收，不重复维护当前执行阶段；已实现范围、实际证据与下一增量见[项目状态](project-status.md)。本路线不自动发起 Goal、聊天或开发任务。
 
 定位实现细节时使用 [体验规格](experience-spec.md) P01–P14、UX-01–UX-23 与 [安全与数据规格](security-and-data.md) SEC-01–SEC-23；场景和需求映射以 [验收场景](acceptance.md) 为准。编号用于精确定位，新增规则继续追加，不因调整顺序重编号。
 

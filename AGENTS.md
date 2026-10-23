@@ -3,7 +3,7 @@
 ## 目的与当前阶段
 
 - 面向个人用户的 Android 本地密码管理 APP，产品名“栖密”，品牌定义见[产品方案](docs/product-plan.md)。
-- 当前已建立 Android 工程并推进 S1；实际实现状态以代码和 [项目状态](docs/project-status.md) 为准。
+- Android 工程已建立；实际实现、验证范围与下一增量统一见 [项目状态](docs/project-status.md)，本入口不重复维护进度。
 - 默认用简体中文沟通，命令、代码和 API 名保持英文。
 
 ## 读取入口
