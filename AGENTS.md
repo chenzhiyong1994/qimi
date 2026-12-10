@@ -4,7 +4,7 @@
 
 ## 读取入口
 
-新任务先读 [README](README.md) 和 [项目状态](docs/project-status.md)，按改动范围继续：
+产品概览见 [README](README.md)。续做迭代、判断实现、验收或发布进度时先核对[项目状态](docs/project-status.md)及证据。局部任务直接查相关规格，涉及安全与数据边界时同时核对安全要求。
 
 - 目标、范围、优先级：[产品方案](docs/product-plan.md)。
 - 页面、表单、文案与用户路径：[体验规格](docs/experience-spec.md)。
@@ -37,4 +37,4 @@
 | Android 或核心代码 | `pwsh -NoProfile -File scripts/android.ps1` |
 | 构建后核对合并 Manifest 中的权限和备份排除项（默认 Release） | `pwsh -NoProfile -File scripts/check-package.ps1` |
 
-按 [验收场景](docs/acceptance.md) 覆盖实际改动。静态检查无法证明设备行为。完成适用验证后更新项目状态，区分已验证与待验证项。
+按[验收场景](docs/acceptance.md)覆盖实际改动。静态检查无法证明设备行为。实现、验收证据或待办变化时同步项目状态，区分已验证与待验证项。
