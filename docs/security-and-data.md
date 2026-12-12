@@ -73,7 +73,7 @@
 
 ## 4、主密码与本机授权
 
-**SEC-09｜主密码基础。** 与手机锁屏密码独立；创建确认一致，允许长口令、粘贴及原值输入。门槛、派生算法/参数和库实现待决 D3/D6；不自创密码学。渐进等待不抵抗离线猜测；输错不自动销毁数据。
+**SEC-09｜主密码基础。** 与手机锁屏密码独立，创建确认一致，允许长口令、粘贴及原值输入。主密码长度已按 C08 确定，S1 存储实现与派生参数见[决策记录 D3、D6](decisions.md)和[核心模块](../vault-core/README.md)。异机恢复与完整安全评审仍待验证。不自创密码学。渐进等待不抵抗离线猜测，输错不自动销毁数据。
 
 **SEC-10｜本机便利解锁。** 用户验证主密码后可启用强生物识别；本机受保护密钥与认证解密操作绑定，不仅依赖成功回调。不可用、取消、锁定或绑定失效时回退主密码并保留原库。生物特征/锁屏变化的具体失效行为按选型和设备验证。[Android 生物识别](https://developer.android.com/identity/sign-in/biometric-auth)、[密钥失效规则](https://developer.android.com/reference/android/security/keystore/KeyProtection.Builder#setInvalidatedByBiometricEnrollment(boolean))
 
