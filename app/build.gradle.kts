@@ -11,11 +11,12 @@ android {
         applicationId = "com.localpasswordmanager.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        testInstrumentationRunnerArguments["class"] =
-            "com.localpasswordmanager.app.S1UiTest,com.localpasswordmanager.app.PasswordGeneratorUiTest,com.localpasswordmanager.app.EntryEditingUiTest"
+        testInstrumentationRunnerArguments["class"] = listOf(
+            "S1UiTest", "PasswordGeneratorUiTest", "EntryEditingUiTest", "InteractionRefinementTest",
+        ).joinToString(",") { "com.localpasswordmanager.app.$it" }
     }
     buildTypes {
         debug { applicationIdSuffix = ".dev" }

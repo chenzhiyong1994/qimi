@@ -1,12 +1,12 @@
 # Android 开发与重建
 
-1.0.0 的工程范围为 S1 建库、记录编辑、手动取用与基础密码生成，品牌使用[产品方案](product-plan.md)中的“栖密”。正式版本号不扩大已实现或已验证范围；只使用合成资料，备份恢复与完整安全验收完成前不用于保管真实密码。实际证据以[验证记录](validation-s1.md)为准，发行范围见[1.0.0 说明](releases/1.0.0.md)。
+1.1.0 使用白瓷界面，覆盖 S1 建库、编辑记录、手动取用与密码生成。请只用合成资料，备份恢复与完整安全验收完成前不要保存真实密码。实际证据见[验证记录](validation-s1.md)，制品信息见[1.1.0 说明](releases/1.1.0.md)。
 
 ## 工程与版本
 
 | 对象 | 固定配置 | 用途 |
 | --- | --- | --- |
-| APP 版本 | versionName `1.0.0`、versionCode `2` | GitHub 目标标签 `v1.0.0`；实际发布状态由项目状态记录 |
+| APP 版本 | versionName `1.1.0`、versionCode `3` | GitHub 标签 `v1.1.0`，发布状态见[项目状态](project-status.md) |
 | Gradle Wrapper | 8.14.5，官方分发 SHA-256 | 独立重建入口，不依赖另一项目的 wrapper |
 | JDK | 17 | Gradle、Kotlin/JVM 与 Android 编译 |
 | Android Gradle Plugin | 8.11.1 | 支持编译 API 36 |
@@ -32,7 +32,7 @@ pwsh -NoProfile -File scripts/check-docs.ps1
 默认运行核心 JVM 测试、APP 单元测试、Android lint、debug / release 构建和 instrumentation 测试包编译。只运行一个任务时可传 `-Task :vault-core:test`；缓存齐备后加 `-Offline`。不要以更新 lockfile / 校验元数据来掩盖未知制品变化；有意更新依赖时核对官方来源、版本、兼容与回归证据。
 
 - 开发 APK：`app/build/outputs/apk/debug/app-debug.apk`，安装标识 `com.localpasswordmanager.app.dev`。
-- 默认 Release 构建输出 `app/build/outputs/apk/release/app-release-unsigned.apk`；签名打包独立执行，分发文件名为 `qimi-1.0.0.apk`，正式安装标识 `com.localpasswordmanager.app`。
+- 默认 Release 构建输出 `app/build/outputs/apk/release/app-release-unsigned.apk`；签名打包独立执行，分发文件名为 `qimi-1.1.0.apk`，正式安装标识 `com.localpasswordmanager.app`。
 - 设备测试报告在 `app/build/reports/androidTests/connected/debug/`；核心报告在 `vault-core/build/reports/tests/test/`；这些都是可再生输出。
 
 ## 正式签名打包
@@ -65,14 +65,14 @@ adb -s emulator-5580 shell am instrument -w -r -e dedicatedSyntheticDevice true 
 pwsh -NoProfile -File scripts/android.ps1 -Task :app:assembleDebugAndroidTest
 adb -s emulator-5582 install -r app/build/outputs/apk/debug/app-debug.apk
 adb -s emulator-5582 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb -s emulator-5582 shell am instrument -w -r -e dedicatedSyntheticDevice true -e class com.localpasswordmanager.app.S1UiTest,com.localpasswordmanager.app.PasswordGeneratorUiTest,com.localpasswordmanager.app.EntryEditingUiTest com.localpasswordmanager.app.dev.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5582 shell am instrument -w -r -e dedicatedSyntheticDevice true -e class com.localpasswordmanager.app.S1UiTest,com.localpasswordmanager.app.PasswordGeneratorUiTest,com.localpasswordmanager.app.EntryEditingUiTest,com.localpasswordmanager.app.InteractionRefinementTest com.localpasswordmanager.app.dev.test/androidx.test.runner.AndroidJUnitRunner
 pwsh -NoProfile -File scripts/check-process-restart.ps1 -DeviceSerial emulator-5582 -DedicatedSyntheticDevice
 pwsh -NoProfile -File scripts/check-synthetic-data.ps1 -DeviceSerial emulator-5582 -DedicatedSyntheticDevice
 ```
 
-序列号仅是本轮示例，先用 `adb devices -l` 核对。本轮 UI 回归使用独立 AVD `local_password_manager_ui_regression`（`emulator-5582`）；用户现有 `emulator-5580` 保留数据，不运行重建夹具的套件。测试清理范围限目标 debug APP 的 `noBackupFilesDir/vault`，没有卸载 APP 或清理其他应用；新的专用 AVD 和旧 AVD 各自保留。
+序列号仅为示例，可能在重启后变化。先用 `adb devices -l`、`adb -s <序列号> emu avd name` 和目标包名核对设备，再替换命令中的序列号。此前使用 `local_password_manager_ui_regression`（当时为 `emulator-5582`），2027-01-01 界面验收使用 `qimi_design_review`（最终为 `emulator-5586`）。仅在专用合成设备上重建 Debug 应用的 `noBackupFilesDir/vault`。保留用户预览设备及其数据，不运行重建夹具的套件，不卸载或清数据。
 
-普通设备套件选择 `S1UiTest`、`PasswordGeneratorUiTest` 与 `EntryEditingUiTest`，Gradle 的默认类筛选包含这三类，仍排除需要既有夹具的只读探针。可单独选择生成器类，验证默认 / 高级规则、取消与保存、锁定和重建；编辑类覆盖五字段原值预填与同 ID 持久化、取消及校验、编辑时使用生成器、后台丢弃未保存变化与列表精简。这些类均重建专用合成库，具体结果以[验证记录](validation-s1.md)为准。
+Gradle 默认设备套件包含上面四个类。生成器类验证预设与高级规则、128 位候选滑动与定时隐藏、取消与保存、锁定和重建。编辑类覆盖原值预填、同 ID 持久化、编辑时使用生成器及丢弃未保存变化。`InteractionRefinementTest` 检查主密码确认与独立临时显示、五字段超限纠错、长密码滚动、软键盘展开时的搜索与新增、未保存提醒与保存、长按说明和连续复制反馈。键盘用例需要专用 AVD 能实际弹出软键盘。上述四类均重建专用合成库，只读探针与视觉导出不在默认套件中。实际结果见[验证记录](validation-s1.md)。
 
 普通与大字体深色生成器面板的合成截图通过安全窗口内 View 软件绘制，保存在 APP 的 `cache/password-generator-ui/`。独立进程检查先建立合成夹具，再 `force-stop` 且确认旧进程退出，最后单独运行不写库的 `ProcessRestartProbe`；缺少夹具或读取失败会失败，不跳过。
 
@@ -84,13 +84,25 @@ pwsh -NoProfile -File scripts/check-synthetic-data.ps1 -DeviceSerial emulator-55
 
 ## UI 组件与只读检查
 
-品牌矢量、透明 PNG 和导出方式见[品牌资产](../assets/brand/README.md)。Header 的 `brand_mark.xml` 与 Launcher 的 `icon_foreground.xml` 共享图形路径；API 33+ 的 adaptive icon 额外引用同一前景作为 `monochrome`。APP 仅加载本地矢量资源，不读取生成探索素材。
+品牌矢量、透明 PNG 和导出方式见[品牌资产](../assets/brand/README.md)。Header 的 `brand_mark.xml` 与 Launcher 的 `icon_foreground.xml` 共享图形路径。API 33+ 的 adaptive icon 额外引用同一前景作为 `monochrome`。白瓷版使用蓝底白色前景。列表和详情共用 [AccountArtwork.kt](../app/src/main/java/com/localpasswordmanager/app/AccountArtwork.kt)，只按名称匹配通用图形，没有匹配时按名称稳定选取抽象图案。装饰图形不代表身份，不能作为自动填充依据。
 
-[VaultScreen.kt](../app/src/main/java/com/localpasswordmanager/app/VaultScreen.kt)承载建库 / 解锁、列表、新增 / 编辑、详情和帮助页面；[VaultTheme.kt](../app/src/main/java/com/localpasswordmanager/app/ui/VaultTheme.kt)统一森林绿、暖白、深色配色、系统字体和圆角；[VaultIcons.kt](../app/src/main/java/com/localpasswordmanager/app/ui/VaultIcons.kt)在本机绘制线框图标。沿用现有 Compose / Material 3，无新增依赖或网络素材。
+[VaultScreen.kt](../app/src/main/java/com/localpasswordmanager/app/VaultScreen.kt)负责页面切换、授权代次、顶栏和窗口边距。建库与解锁、列表、表单、详情、帮助和生成器分别在同目录的 `AuthForm.kt`、`VaultList.kt`、`EntryForm.kt`、`EntryDetail.kt`、`VaultHelp.kt` 和 `PasswordGeneratorSheet.kt`。共享输入控件、正文和操作区的自适应布局、限时显示的长密码滚动与反馈见 [VaultWidgets.kt](../app/src/main/java/com/localpasswordmanager/app/VaultWidgets.kt)，主题与本地图标见 [VaultTheme.kt](../app/src/main/java/com/localpasswordmanager/app/ui/VaultTheme.kt) 和 [VaultIcons.kt](../app/src/main/java/com/localpasswordmanager/app/ui/VaultIcons.kt)。
 
-搜索一键清空、授权代次内的列表滚动记忆、新增更多信息的尺寸动效、主密码 IME Done 提交、错误滚动顶部与复制成功约 2.5 秒的按钮反馈已接入。密码约 10 秒隐藏、复制原值、读写核验和后台锁定继续使用原有判断；动效不保留锁定前页面或秘密。完整体验预期与当前覆盖分别见[体验规格](experience-spec.md)。
+列表按需渲染，`LazyListState` 只记在当前授权代次的内存中。输入错误定位到对应字段，读写失败在页首显示。复制结果只标记最近一次操作，不能确认写入时就地提示重试。动效不保留锁定前页面或秘密。完整体验预期与当前覆盖分别见[体验规格](experience-spec.md)。
 
-[UiPolishProbe.kt](../app/src/androidTest/java/com/localpasswordmanager/app/UiPolishProbe.kt)使用 `resetVault=false`，不建库、不保存、不删库。它要求现库仅有一条既定 S1 记录，名称、账号、密码、网址、备注五字段全部匹配，且检查前后 KDBX 字节相同；缺少夹具或出现未知资料即失败。先安装 debug 与 androidTest 包，在已有完整合成夹具的独立模拟器上定向执行：
+### 同一批合成资料的视觉回归
+
+[DesignReviewProbe.kt](../app/src/androidTest/java/com/localpasswordmanager/app/DesignReviewProbe.kt) 仅允许 `qimi_design_review` 或 `local_password_manager_ui_regression` 专用 AVD 和 `.dev` 包。先核对 `adb devices -l`、`adb -s <序列号> emu avd name` 与包名，并按前文定向安装 Debug 和 androidTest 两个包。以下示例为只读复查，缺少六条已知记录时会拒绝执行。
+
+```powershell
+adb -s emulator-5586 shell am instrument -w -r -e dedicatedSyntheticDevice true -e designReviewFixture existing -e class com.localpasswordmanager.app.DesignReviewProbe#light com.localpasswordmanager.app.dev.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+仅在可重建的专用合成环境制备夹具时，把 `existing` 换为 `1`。这会重建该 Debug 合成库，另采集建库、空库和新增画面。将 `#light` 改为 `#darkLarge` 可单独检查深色 1.5 倍字体。320 × 640 dp 窄屏还会验证搜索和新增固定在底部、末行完整可见、取消新增恢复列表位置和重新搜索回到首行。探针在 `finally` 恢复字体和夜间设置。测试前若另行调整分辨率，应先记录原值并在结束时还原。导出只使用验证过的合成内容，检查窗口 `FLAG_SECURE` 和隐藏语义，应用内 View 绘制的 PNG 位于 `cache/design-review/`。只读模式开始和结束核对库文件字节，目录可能保留以前轮次的图像，取证时须核对本次模式和文件名。
+
+### 既有单条 S1 夹具的只读检查
+
+[UiPolishProbe.kt](../app/src/androidTest/java/com/localpasswordmanager/app/UiPolishProbe.kt)使用 `resetVault=false`，不建库、不保存、不删库。它要求现库仅有一条既定 S1 记录，名称、账号、密码、网址、备注五字段全部匹配，且检查前后 KDBX 字节相同。缺少夹具或出现未知资料即失败。先安装 debug 与 androidTest 包，在已有完整合成夹具的独立模拟器上定向执行。
 
 ```powershell
 adb -s emulator-5582 shell am instrument -w -r -e dedicatedSyntheticDevice true -e class com.localpasswordmanager.app.UiPolishProbe com.localpasswordmanager.app.dev.test/androidx.test.runner.AndroidJUnitRunner

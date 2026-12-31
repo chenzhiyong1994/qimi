@@ -3,13 +3,11 @@ package com.localpasswordmanager.app
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Rect
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.view.inspector.WindowInspector
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -20,17 +18,13 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -105,7 +99,8 @@ class EntryEditingUiTest {
         input("entry_title", "")
         hideKeyboard()
         click("save_entry")
-        compose.onNodeWithText("名称和密码不能为空；账号可以留空").assertExists()
+        compose.onNodeWithText("请填写名称").assertExists()
+        compose.onNodeWithTag("entry_title_error", useUnmergedTree = true).assertIsDisplayed()
         assertForm(ORIGINAL.copy(title = ""))
         assertArrayEquals("Validation failure must not change persisted bytes.", bytes, vaultFile().readBytes())
         click("back")
@@ -280,10 +275,8 @@ class EntryEditingUiTest {
         compose.onAllNodes(entryRow).assertCountEquals(1)
         val row = compose.onNode(entryRow).fetchSemanticsNode()
         val labels = row.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
-        assertTrue("The list must show the entry title.", ORIGINAL.title in labels)
-        assertTrue("List text must contain only the title and its avatar initial.",
-            labels.all { it == ORIGINAL.title || it == ORIGINAL.title.take(1) })
-        assertEquals(listOf("密码已隐藏"), row.config.getOrNull(SemanticsProperties.ContentDescription))
+        assertEquals(listOf(ORIGINAL.title), labels)
+        assertEquals(listOf(ORIGINAL.title, "密码已隐藏"), row.config.getOrNull(SemanticsProperties.ContentDescription))
         compose.onNodeWithText(REMOVED_DEVELOPMENT_NOTICE).assertDoesNotExist()
         compose.onNodeWithText("账号密码").assertDoesNotExist()
         compose.onAllNodesWithText(ORIGINAL.username, useUnmergedTree = true).assertCountEquals(0)
@@ -424,48 +417,7 @@ class EntryEditingUiTest {
     }
 
     private fun reveal(matcher: SemanticsMatcher) {
-        var previous: List<Any>? = null
-        var stableSince = SystemClock.uptimeMillis()
-        // 沿用生成器回归的真实窗口稳定等待，不关闭 IME 动画或替换真实触摸。
-        compose.waitUntil(OPERATION_TIMEOUT) {
-            val node = compose.onAllNodes(matcher).fetchSemanticsNodes().singleOrNull()
-            if (node == null) {
-                previous = null
-                return@waitUntil false
-            }
-            val bounds = node.boundsInRoot
-            val position = node.positionOnScreen
-            val size = node.size
-            val window = compose.runOnIdle {
-                val decor = WindowInspector.getGlobalWindowViews().lastOrNull { it.isShown && it.hasWindowFocus() }
-                    ?: compose.activity.window.decorView
-                val insets = ViewCompat.getRootWindowInsets(decor)
-                TargetWindow(Rect().also(decor::getWindowVisibleDisplayFrame),
-                    insets?.getInsets(WindowInsetsCompat.Type.ime())?.bottom ?: 0,
-                    insets?.isVisible(WindowInsetsCompat.Type.ime()) == true,
-                    decor.width, decor.height, decor.isLayoutRequested, decor.hasWindowFocus())
-            }
-            val fullyVisible = compose.onNode(matcher).isDisplayed() &&
-                bounds.width >= size.width - 1f && bounds.height >= size.height - 1f &&
-                position.x >= window.visible.left - 1f && position.y >= window.visible.top - 1f &&
-                position.x + size.width <= window.visible.right + 1f &&
-                position.y + size.height <= window.visible.bottom + 1f
-            if (!fullyVisible) {
-                previous = null
-                if (generateSequence(node.parent) { it.parent }.any { it.config.contains(SemanticsActions.ScrollBy) }) {
-                    compose.onNode(matcher).performScrollTo()
-                }
-                return@waitUntil false
-            }
-            val snapshot = listOf(bounds, position, size, window)
-            val now = SystemClock.uptimeMillis()
-            if (snapshot != previous || window.layoutPending || !window.focused) {
-                previous = snapshot
-                stableSince = now
-                false
-            } else now - stableSince >= 250
-        }
-        compose.onNode(matcher).assertIsDisplayed()
+        compose.stableTarget(matcher, OPERATION_TIMEOUT)
     }
 
     private fun waitFor(tag: String, requireEnabled: Boolean = true) {
@@ -489,9 +441,6 @@ class EntryEditingUiTest {
     private val entryRow = SemanticsMatcher("entry_row_<uuid>") {
         it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("entry_row_") == true
     }
-
-    private data class TargetWindow(val visible: Rect, val imeBottom: Int, val imeVisible: Boolean,
-        val width: Int, val height: Int, val layoutPending: Boolean, val focused: Boolean)
 
     private data class Fields(val title: String, val username: String, val password: String, val url: String, val notes: String)
 

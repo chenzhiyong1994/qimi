@@ -3,7 +3,9 @@ package com.localpasswordmanager.app
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -37,8 +39,8 @@ class ProcessRestartProbe {
         assertTrue("Run the synthetic saved-fields fixture before this independent probe.", file.isFile)
         val originalFile = file.readBytes()
         compose.onNodeWithTag("unlock_vault").assertExists()
-        compose.onNodeWithTag("master_password").performScrollTo().performTextReplacement(S1UiTest.MASTER)
-        compose.onNodeWithTag("unlock_vault").performScrollTo().performClick()
+        compose.stableTarget(hasTestTag("master_password"), requireEnabled = true).performTextReplacement(S1UiTest.MASTER)
+        compose.stableTarget(hasTestTag("unlock_vault"), requireEnabled = true).performClick()
         compose.waitUntil(120_000) {
             compose.onAllNodesWithTag("new_entry").fetchSemanticsNodes().isNotEmpty()
         }
@@ -48,10 +50,11 @@ class ProcessRestartProbe {
         compose.onNode(row).performScrollTo().performClick()
         compose.onNodeWithContentDescription("密码已隐藏").assertExists()
         compose.onNodeWithTag("detail_username_text").assertTextEquals(S1UiTest.USERNAME)
-        compose.onNodeWithTag("show_password").performScrollTo().performClick()
+        compose.stableTarget(hasTestTag("show_password"), requireEnabled = true).performClick()
         compose.onNodeWithTag("detail_password_text").assertTextEquals(S1UiTest.RAW_ENTRY_FIXTURE)
-        compose.onNodeWithTag("back").performScrollTo().performClick()
-        compose.onNodeWithTag("search").performScrollTo().performTextReplacement(S1UiTest.TITLE)
+        compose.stableTarget(hasTestTag("back"), requireEnabled = true).performClick()
+        compose.stableTarget(hasTestTag("search"), requireEnabled = true).performTextReplacement(S1UiTest.TITLE)
+        compose.onNodeWithTag("search").assertTextContains(S1UiTest.TITLE)
         compose.onNode(row).assertExists()
         assertArrayEquals("Read-only re-opening must preserve the synthetic vault file.", originalFile, file.readBytes())
     }

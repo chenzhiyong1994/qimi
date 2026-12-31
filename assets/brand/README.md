@@ -2,6 +2,8 @@
 
 主标记由开口圆弧“栖巢”、单齿短钥匙与流动的 q 形尾部组成，表达密码有个安心的归处。品牌名称和 slogan 维护在[产品方案](../../docs/product-plan.md)。
 
+本目录保留 1.0.0 发布版的森林绿与暖白素材。当前 Android 源码采用[白瓷方案](../../docs/decisions.md#s1-界面重构)，桌面图标为[渐变蓝底](../../app/src/main/res/drawable/icon_background.xml)和白色前景。更新配色时保留标记轮廓。
+
 - `qimi-symbol.svg` / `.png`：森林绿 `#244D3C`，透明底主标记。
 - `qimi-symbol-inverse.svg` / `.png`：暖白 `#F6F7F0`，供深色底使用。
 - `qimi-app-icon.svg` / `.png`：森林绿底的应用图标预览；实际圆角和遮罩由 Launcher 决定。

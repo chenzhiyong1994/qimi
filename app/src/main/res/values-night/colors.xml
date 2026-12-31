@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="light_status_bar">false</bool>
+    <color name="launch_background">#0B0F18</color>
+    <color name="qimi_accent">#9DBAFF</color>
+</resources>

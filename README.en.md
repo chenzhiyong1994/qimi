@@ -16,12 +16,14 @@ Qimi is an open-source local password manager for Android. It protects account i
 
 ## Current capabilities
 
+The local source now uses the Porcelain design. Search and Add stay below the list, copy actions sit next to each value, and errors appear beside the relevant field. The 1.0.0 download and public screenshots still show the earlier interface. See the [interface notes](docs/experience-spec.md#10s1-当前界面实现).
+
 - Create a local encrypted vault and unlock it with a master password.
 - Add entries or edit their name, username, password, website, and notes from the details page, preserving original values. Changes update the existing entry only when saved.
 - Generate passwords when adding or editing an entry: Simple, Normal (default), or Complex presets, with optional advanced complexity, 8–128 character length, and character types. A candidate fills the form only after you choose to use it.
 - Search entries in a list showing only names and a fixed password mask; open details to check the username and reveal or copy passwords when needed.
 - Lock manually or when the app enters the background; automatically hide revealed passwords and clear the sensitive clipboard.
-- A forest-green / warm-white interface, a dark theme, and native Compose interactions; a distinct brand mark and an adaptive app icon.
+- Native Compose UI with a dark theme and scalable text. The app draws account icons locally using only the entry name.
 
 The vault uses KDBX 4.1. Saving includes candidate-file verification, an atomic commit, and rollback on failure. See the [Vault core contract](vault-core/README.md) for parameters, data preservation, and compatibility boundaries. Interoperability with external KDBX implementations has not yet been verified.
 

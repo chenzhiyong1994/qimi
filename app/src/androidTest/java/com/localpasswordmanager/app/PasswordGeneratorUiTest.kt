@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Rect
 import android.os.Bundle
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
@@ -14,7 +13,6 @@ import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.view.inspector.WindowInspector
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -24,7 +22,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -34,10 +31,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -85,6 +81,41 @@ class PasswordGeneratorUiTest {
         assertHiddenCandidate()
         assertCandidate(readCandidate(), 24, lowercase = true, uppercase = true, digits = true, symbols = true)
         assertSecureWindows()
+    }
+
+    @Test
+    fun longCandidateScrollsToEndAndHidesOnTime() {
+        withLargeDarkLayout {
+            createVaultAndOpenGenerator()
+            click("generator_advanced")
+            input("generator_length", "128")
+            click("generator_regenerate")
+            assertHiddenCandidate()
+            val hint = compose.onNodeWithTag("generator_scroll_hint")
+            hint.assertDoesNotExist()
+            val candidate = readCandidate()
+            val start = compose.mainClock.currentTime
+            assertCandidate(candidate, 128, lowercase = true, uppercase = true, digits = true, symbols = false)
+            val field = compose.stableTarget(hasTestTag("generator_candidate"), OPERATION_TIMEOUT)
+            val scroll = field.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+            assertTrue("The first line must be visible.", scroll.value() == 0f && scroll.maxValue() > 0f)
+            while (scroll.value() < scroll.maxValue()) {
+                hint.assertIsDisplayed()
+                val before = scroll.value()
+                field.performTouchInput { swipeUp() }
+                compose.waitForIdle()
+                assertTrue("Each swipe must advance through the candidate.", scroll.value() > before)
+            }
+            assertTrue("The last line must be reachable.", scroll.value() == scroll.maxValue())
+            val elapsed = compose.mainClock.currentTime - start
+            assertTrue("The end must be reachable before the reveal expires.", elapsed < 10_000)
+            compose.mainClock.advanceTimeBy(10_100 - elapsed)
+            hint.assertDoesNotExist()
+            assertHiddenCandidate()
+            compose.onNodeWithTag("generator_use").assertIsEnabled()
+            assertTrue("A timed-out candidate must no longer be visible.",
+                compose.onAllNodesWithText(candidate, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        }
     }
 
     @Test
@@ -355,55 +386,8 @@ class PasswordGeneratorUiTest {
     private fun reveal(tag: String) = reveal(hasTestTag(tag))
 
     private fun reveal(matcher: SemanticsMatcher) {
-        var previous: List<Any>? = null
-        var stableSince = SystemClock.uptimeMillis()
-        // Compose 空闲不代表原生 IME/窗口动画已结束；等待真实可见区域与布局稳定后再触摸。
-        compose.waitUntil(OPERATION_TIMEOUT) {
-            val semantics = compose.onAllNodes(matcher).fetchSemanticsNodes().singleOrNull()
-            if (semantics == null) {
-                previous = null
-                return@waitUntil false
-            }
-            val bounds = semantics.boundsInRoot
-            val position = semantics.positionOnScreen
-            val size = semantics.size
-            val window = compose.runOnIdle {
-                val decor = WindowInspector.getGlobalWindowViews().lastOrNull { it.isShown && it.hasWindowFocus() }
-                    ?: compose.activity.window.decorView
-                val insets = ViewCompat.getRootWindowInsets(decor)
-                TargetWindow(
-                    Rect().also(decor::getWindowVisibleDisplayFrame),
-                    insets?.getInsets(WindowInsetsCompat.Type.ime())?.bottom ?: 0,
-                    insets?.isVisible(WindowInsetsCompat.Type.ime()) == true,
-                    decor.width, decor.height, decor.isLayoutRequested, decor.hasWindowFocus(),
-                )
-            }
-            val fullyVisible = compose.onNode(matcher).isDisplayed() &&
-                bounds.width >= size.width - 1f && bounds.height >= size.height - 1f &&
-                position.x >= window.visible.left - 1f && position.y >= window.visible.top - 1f &&
-                position.x + size.width <= window.visible.right + 1f &&
-                position.y + size.height <= window.visible.bottom + 1f
-            if (!fullyVisible) {
-                previous = null
-                // 固定底部操作没有滚动祖先；其可见性要等待窗口布局，不能伪造滚动或点击。
-                if (generateSequence(semantics.parent) { it.parent }.any { it.config.contains(SemanticsActions.ScrollBy) }) {
-                    compose.onNode(matcher).performScrollTo()
-                }
-                return@waitUntil false
-            }
-            val snapshot = listOf(bounds, position, size, window)
-            val now = SystemClock.uptimeMillis()
-            if (snapshot != previous || window.layoutPending || !window.focused) {
-                previous = snapshot
-                stableSince = now
-                false
-            } else now - stableSince >= 250
-        }
-        compose.onNode(matcher).assertIsDisplayed()
+        compose.stableTarget(matcher, OPERATION_TIMEOUT)
     }
-
-    private data class TargetWindow(val visible: Rect, val imeBottom: Int, val imeVisible: Boolean,
-        val width: Int, val height: Int, val layoutPending: Boolean, val focused: Boolean)
 
     private fun waitFor(tag: String, requireEnabled: Boolean = true) {
         compose.waitUntil(OPERATION_TIMEOUT) {

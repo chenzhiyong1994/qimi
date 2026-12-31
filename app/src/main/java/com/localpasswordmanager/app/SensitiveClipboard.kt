@@ -40,7 +40,8 @@ class SensitiveClipboard(context: Context) {
         }
         try { clipboard.setPrimaryClip(clip) } catch (_: SecurityException) { return false }
         ownedId = id
-        val description = clipboard.primaryClipDescription
+        // 部分系统允许写入，但拒绝随后的读取。此时不能把未确认的写入显示为成功。
+        val description = try { clipboard.primaryClipDescription } catch (_: SecurityException) { null }
         ownedTimestamp = description?.timestamp ?: 0L
         expiresAt = android.os.SystemClock.elapsedRealtime() + 30_000
         handler.postDelayed({ if (ownedId == id) clearIfOwned() }, 30_000)

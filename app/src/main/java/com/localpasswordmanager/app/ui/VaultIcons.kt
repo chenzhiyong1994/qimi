@@ -21,7 +21,8 @@ import androidx.compose.ui.unit.dp
 
 enum class VaultIconKind {
     Lock, Shield, Search, Add, ChevronRight, ArrowLeft, Eye, EyeOff,
-    Copy, More, Check, Key, Info, Close, User, Globe, Note,
+    Copy, Check, Key, Info, Close, User, Globe, Note, ChevronDown,
+    Spark, Edit, Refresh, Unlock, Help, Clock, Folder,
 }
 
 /** 本地图形，以 24 dp 线框绘制；有文字标签的按钮传入 null，避免重复朗读。 */
@@ -43,7 +44,7 @@ fun VaultIcon(
 }
 
 private fun DrawScope.glyph(kind: VaultIconKind, color: Color) {
-    val stroke = Stroke(width = 1.7f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+    val stroke = Stroke(width = 1.82f, cap = StrokeCap.Round, join = StrokeJoin.Round)
     fun line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(
         color, Offset(x1, y1), Offset(x2, y2), strokeWidth = stroke.width, cap = StrokeCap.Round,
     )
@@ -87,10 +88,60 @@ private fun DrawScope.glyph(kind: VaultIconKind, color: Color) {
             roundRect(8f, 8f, 12f, 13f)
             path { moveTo(15f, 4f); lineTo(6f, 4f); cubicTo(4.9f, 4f, 4f, 4.9f, 4f, 6f); lineTo(4f, 15f) }
         }
-        VaultIconKind.More -> {
-            drawCircle(color, 1.5f, Offset(5f, 12f))
-            drawCircle(color, 1.5f, Offset(12f, 12f))
-            drawCircle(color, 1.5f, Offset(19f, 12f))
+        VaultIconKind.ChevronDown -> path { moveTo(6f, 9f); lineTo(12f, 15f); lineTo(18f, 9f) }
+        VaultIconKind.Spark -> {
+            path {
+                moveTo(10f, 4f)
+                quadraticTo(11.3f, 11.5f, 18f, 13f)
+                quadraticTo(11.3f, 14.5f, 10f, 22f)
+                quadraticTo(8.7f, 14.5f, 2f, 13f)
+                quadraticTo(8.7f, 11.5f, 10f, 4f)
+                close()
+            }
+            line(18.5f, 2f, 18.5f, 8f)
+            line(15.5f, 5f, 21.5f, 5f)
+        }
+        VaultIconKind.Edit -> {
+            path {
+                moveTo(4f, 15.5f); lineTo(15.5f, 4f)
+                quadraticTo(17.6f, 1.9f, 19.7f, 4f)
+                quadraticTo(21.9f, 6.2f, 19.8f, 8.3f)
+                lineTo(8.3f, 19.8f); lineTo(3f, 21f); close()
+            }
+            line(14f, 5.5f, 18.3f, 9.8f)
+            line(13f, 20.5f, 21f, 20.5f)
+        }
+        VaultIconKind.Refresh -> {
+            path { moveTo(3f, 4.5f); lineTo(3f, 10f); lineTo(8.5f, 10f) }
+            path { moveTo(21f, 19.5f); lineTo(21f, 14f); lineTo(15.5f, 14f) }
+            path { moveTo(3.5f, 9.5f); cubicTo(6f, 1f, 17f, 1f, 20f, 8f) }
+            path { moveTo(20.5f, 14.5f); cubicTo(18f, 23f, 7f, 23f, 4f, 16f) }
+        }
+        VaultIconKind.Unlock -> {
+            roundRect(4.5f, 10f, 15f, 11f, 2.5f)
+            path { moveTo(8f, 10f); lineTo(8f, 7f); cubicTo(8f, 1.4f, 15f, 1.3f, 16f, 5.5f) }
+            line(12f, 14f, 12f, 17f)
+        }
+        VaultIconKind.Help -> {
+            circle(12f, 12f, 9f)
+            path {
+                moveTo(9.4f, 9f); cubicTo(10f, 5.5f, 15.5f, 6f, 15f, 9.5f)
+                cubicTo(14.8f, 11.3f, 12f, 11.4f, 12f, 13.5f)
+            }
+            drawCircle(color, 1f, Offset(12f, 17f))
+        }
+        VaultIconKind.Clock -> {
+            circle(12f, 12f, 9f)
+            path { moveTo(12f, 7f); lineTo(12f, 12f); lineTo(15f, 14f) }
+        }
+        VaultIconKind.Folder -> {
+            path {
+                moveTo(3f, 8f); lineTo(3f, 6f); quadraticTo(3f, 4f, 5f, 4f)
+                lineTo(10f, 4f); lineTo(13f, 7f); lineTo(19f, 7f); quadraticTo(21f, 7f, 21f, 9f)
+                lineTo(21f, 18f); quadraticTo(21f, 20f, 19f, 20f)
+                lineTo(5f, 20f); quadraticTo(3f, 20f, 3f, 18f); close()
+            }
+            line(3f, 10f, 21f, 10f)
         }
         VaultIconKind.Check -> path { moveTo(4f, 12f); lineTo(9f, 17f); lineTo(20f, 6f) }
         VaultIconKind.Key -> {

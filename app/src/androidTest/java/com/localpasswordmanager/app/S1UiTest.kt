@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.os.Build
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
-import android.os.SystemClock
 import android.view.WindowManager
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -17,6 +16,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -26,8 +26,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -79,7 +77,9 @@ class S1UiTest {
         input("master_confirm", sevenCharacterMaster)
         click("create_vault")
 
-        compose.onNodeWithText("请设置 8–128 个字符的主密码，空格也会保留").assertExists()
+        compose.onNodeWithText("主密码须为 8–128 个字符").assertExists()
+        compose.onNodeWithText("8–128 个字符，保留空格和换行。", substring = true).assertExists()
+        compose.onNodeWithText("忘记主密码将无法恢复密码库。", substring = true).assertExists()
         compose.onNodeWithTag("master_confirm").assertExists()
         compose.onNodeWithTag("new_entry").assertDoesNotExist()
         assertFalse(vaultFile().exists())
@@ -135,7 +135,7 @@ class S1UiTest {
 
         unlock("incorrect-synthetic-master")
         assertLocked()
-        compose.onNodeWithText("主密码不正确或文件无法读取。请核对密码；原文件已保留。").assertExists()
+        compose.onNodeWithText("主密码有误或文件无法读取。原文件已保留，请核对主密码。").assertExists()
         unlock(MASTER)
         waitFor("new_entry")
         input("search", "")
@@ -338,62 +338,12 @@ class S1UiTest {
     }
 
     private fun input(tag: String, value: String) {
-        compose.onNodeWithTag(tag).performScrollTo().performTextReplacement(value)
+        compose.stableTarget(hasTestTag(tag), OPERATION_TIMEOUT, requireEnabled = true).performTextReplacement(value)
     }
 
     private fun click(tag: String) {
-        // 顶部工具栏不属于正文滚动容器。
-        if (tag == "lock_vault") compose.onNodeWithTag(tag).performClick()
-        else {
-            compose.onNodeWithTag(tag).performScrollTo()
-            if (tag == "unlock_vault") waitForStableUnlockTarget()
-            compose.onNodeWithTag(tag).performClick()
-        }
+        compose.stableTarget(hasTestTag(tag), OPERATION_TIMEOUT, requireEnabled = true).performClick()
     }
-
-    private fun waitForStableUnlockTarget() {
-        // Compose 虚拟时钟不会驱动系统 IME 动画。真实触摸前核对完整可见性与原生窗口，
-        // 不关动画或键盘，也不以语义 OnClick 替代触摸；原认证断言与超时仍保留。
-        var previous: List<Any>? = null
-        var stableSince = SystemClock.uptimeMillis()
-        compose.waitUntil(OPERATION_TIMEOUT) {
-            val node = compose.onAllNodesWithTag("unlock_vault").fetchSemanticsNodes().singleOrNull()
-            if (node == null || node.config.contains(SemanticsProperties.Disabled)) {
-                previous = null
-                return@waitUntil false
-            }
-            val bounds = node.boundsInRoot
-            val position = node.positionOnScreen
-            val size = node.size
-            val window = compose.runOnIdle {
-                val decor = compose.activity.window.decorView
-                val visible = android.graphics.Rect().also(decor::getWindowVisibleDisplayFrame)
-                val insets = ViewCompat.getRootWindowInsets(decor)
-                UnlockWindow(visible, insets?.getInsets(WindowInsetsCompat.Type.ime())?.bottom ?: 0,
-                    insets?.isVisible(WindowInsetsCompat.Type.ime()) == true,
-                    decor.width, decor.height, decor.isLayoutRequested)
-            }
-            val fullyVisible = bounds.width >= size.width - 1f && bounds.height >= size.height - 1f &&
-                position.x >= window.visible.left - 1f && position.y >= window.visible.top - 1f &&
-                position.x + size.width <= window.visible.right + 1f &&
-                position.y + size.height <= window.visible.bottom + 1f
-            if (!fullyVisible) {
-                previous = null
-                compose.onNodeWithTag("unlock_vault").performScrollTo()
-                return@waitUntil false
-            }
-            val snapshot = listOf(bounds, position, size, window)
-            val now = SystemClock.uptimeMillis()
-            if (snapshot != previous || window.layoutPending) {
-                previous = snapshot
-                stableSince = now
-                false
-            } else now - stableSince >= 250
-        }
-    }
-
-    private data class UnlockWindow(val visible: android.graphics.Rect, val imeBottom: Int,
-        val imeVisible: Boolean, val width: Int, val height: Int, val layoutPending: Boolean)
 
     private fun unlock(masterPassword: String) {
         input("master_password", masterPassword)
