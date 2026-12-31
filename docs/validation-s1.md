@@ -272,9 +272,11 @@ APP 14 / 14 单元测试通过。默认构建脚本完成 Debug / Release / andr
 
 专用 Android 16 / API 36 合成模拟器 `qimi_design_review`（当时为 `emulator-5586`）初始未安装正式包。先校验 1.0.0 文件与 GitHub 公开附件 SHA-256 一致，安装建库并保存合成记录。以 `adb install -r` 覆盖安装签名 1.1.0，复核设备安装文件 SHA-256。用原主密码解锁后，旧记录标题、账号和密码原值一致。随后更改密码、新增第二条记录、锁定并强停应用。重开解锁后两条记录逐项读回一致，列表不展示账号及密码，详情默认隐藏，未发现开发快捷入口。复测后再次锁定。未卸载或清除数据。
 
-截图探针命名调整后，默认构建与两种包检查通过。使用 1.1.0 / 3 的 `.dev` 与测试包覆盖安装，安装前后合成库内容不变。只读 `DesignReviewProbe#light` 通过（1 项，45.2 秒）。导出的 9 张 PNG 均与本节前开发版定稿逐字节一致，证据在 `output/verification/design-20270101/v2/release-readonly/`。
+截图探针命名调整后，默认构建与两种包检查通过。使用 1.1.0 / 3 的 `.dev` 与测试包覆盖安装，安装前后合成库内容不变。只读 `DesignReviewProbe#light` 通过（1 项，45.2 秒）。导出的 9 张 PNG 均与此前开发版定稿逐字节一致，证据在 `output/verification/design-20270101/v2/release-readonly/`。
 
 本地证据在 `output/verification/release-1.1.0/` 的 `default-android.log`、`final-android.log`、`signed-package.log`、`packages-final.log` 和 `upgrade-main.log`。签名版验证与 Debug 套件分开计数。这里只验证一个模拟器上的安装与读写流程，未覆盖厂商真机、完整安全审查、云备份、设备间传输及厂商迁移排除实测。
+
+GitHub [v1.1.0](https://github.com/chenzhiyong1994/qimi/releases/tag/v1.1.0) 的 3 个附件在草稿和正式发布后均核验文件名、大小及服务端 SHA-256。匿名 HTTPS 回读均为 200，下载的 APK 与设备上通过覆盖安装的文件字节一致。首次校验脚本将多行输出中的其他行误判为 v3 验证失败。改为检查命令退出码、明确的 v3 成功行、单个签名人以及证书摘要后，对原下载文件重新校验通过，未替换制品。
 
 ## 验收映射与限制
 

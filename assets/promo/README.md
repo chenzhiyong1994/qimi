@@ -1,15 +1,30 @@
-# 产品宣传素材
+# 栖密 1.1.0 宣传素材
 
-`qimi-banner.png` 用于双语 README 与主页分享预览，表现栖密的本地保存、主密码保护和日常查找价值，不使用 Logo / 应用图标设计展示板。画面中的手机为宣传插画，不是实际 APP 截图；没有真实账号或密码。2026-10-14 起主页正文使用下述当前版本真实界面。
+[双语 README 封面](qimi-banner.png)和主页分享预览沿用白瓷版的色彩与排版。右边的手机显示实际[密码库](qimi-list.png)，外框、蓝色曲面与文字由本仓库的 [HTML 模板](banner.html)绘制。画面已标明使用合成数据。
 
-Banner 先由 Dreamina `seedream_4.5` 生成，再通过内置 `imagegen` 定向修正指令残留、手机摄像头与多余控件。最终画面已实际查看；保留原生 PNG，不重新编码。核心生成与修图要求：
+密码库、[编辑](qimi-edit.png)、[生成器](qimi-generator.png)和[详情](qimi-detail.png)均来自 Android 16 专用合成模拟器。四张原图均为 1080 × 2400，保留真实中文界面和密码遮罩。详见[截图来源与复现方式](screenshots-source.md)。English 仅用于项目介绍。
 
-> 16:9 产品宣传画面，森林绿与暖白、自然光和植物投影、清楚的中英文产品文案、安卓手机中的合成账号列表。不得出现独立 Logo、App 图标、钥匙、盾牌、水印、色值或排版指令；密码使用圆点遮蔽，不暗示尚未实现的功能。
+五张 PNG 在 [website/assets](../../website/assets/) 各有一份字节相同的部署副本。网页[蓝色标记](../../website/assets/qimi-symbol.svg)沿用[品牌原稿](../brand/README.md)轮廓。替换图片时同步这两个目录，检查可见内容、元数据和校验值。APP 无需联网加载展示素材。
 
-固定文案为“栖密 / Qimi”“密码留在本地，轻松留给日常。”“Passwords stay local. Everyday life feels lighter.”及“离线保存 · 主密码保护 · 快速查找”。
+## 离线导出封面
 
-`qimi-list.png`、`qimi-edit.png`、`qimi-generator.png` 与 `qimi-detail.png` 于 2026-10-14 通过 [WebsiteScreenshotProbe](../../app/src/androidTest/java/com/localpasswordmanager/app/WebsiteScreenshotProbe.kt) 导出，均为 1080 × 2400 原生 PNG。使用与 `v1.0.0` 相同的 APP 生产源码，在独立 Android 16 合成模拟器中实际操作：密码库三条记录、五字段编辑表单、20 位且选择四类字符的高级生成器、账号详情。浅色主题、1.0 字体、320 dpi；界面仍为中文，网站 English 介绍不代表 APP 已提供英文界面。
+在仓库根目录用 Python Playwright 和本机 Edge 执行下列代码。导出文件位于当前目录，先核对画面再更新两份副本。参考环境为 Windows、Edge 159.0.4402.78、Playwright 1.58.0、Noto Sans SC 与 Segoe UI。系统字体、浏览器版本与光栅化差异可能改变输出字节。
 
-探针绘制真实 Activity / Dialog View 树，不缩放、裁剪、替换 UI 或取消 `FLAG_SECURE`。不含系统状态栏和导航栏的系统绘制层；网页手机边框与背景由 CSS 装饰。原密码和生成候选均隐藏，账户和网址仅使用 `example.com` 示例域。设备配置、夹具校验与复现命令见[截图来源](screenshots-source.md)，本轮验证见[开源记录](../../docs/open-source.md)。
+```python
+from pathlib import Path
+from playwright.sync_api import sync_playwright
 
-`website/assets/` 中保留相同图片供独立静态主页部署，`qimi-symbol.svg` 为品牌目录中同名原稿的副本。修改素材时同步来源与部署副本，并检查字节摘要一致。品牌母稿与 Logo 展示另见[品牌资产](../brand/README.md)。
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel="msedge", headless=True)
+    page = browser.new_page(viewport={"width": 1600, "height": 900},
+                            device_scale_factor=1.5, color_scheme="light",
+                            reduced_motion="reduce", offline=True, service_workers="block")
+    page.goto(Path("assets/promo/banner.html").resolve().as_uri())
+    page.evaluate("document.fonts.ready")
+    page.locator("img").evaluate("img => img.decode()")
+    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    page.screenshot(path="qimi-banner.png", animations="disabled")
+    browser.close()
+```
+
+本版输出为 2400 × 1350 PNG，SHA-256 为 `cdf85d87fb9f9bb4f348ba5b16be320d300c8eba8e7d9428d76eec0b6baf77ab`。

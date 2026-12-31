@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'none'; base-uri 'none'">
+<title>栖密 / Qimi — 密码留在本地，轻松留给日常。</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#101b35; --blue:#2059f0}
+html,body {margin:0;width:1600px;height:900px;overflow:hidden}
+body {font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+main {position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;background:linear-gradient(130deg,#edf4ff 0%,#fff 16%,#f9fbff 45%,#e0ebff 100%)}
+.scene {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+p,h1,figure {margin:0}
+.copy {position:absolute;top:131px;left:121px}
+.signature {display:table;font-size:50px;font-weight:705;letter-spacing:-2px;line-height:1.25}
+.signature b {margin:0 10px 0 3px;font:320 44px "Segoe UI";color:#8c9bb5;vertical-align:3px}
+.signature span {font:600 47px/1.2 "Segoe UI Variable Display","Segoe UI";letter-spacing:-1.6px}
+h1 {width:fit-content;margin:74px 0 0 -4px;font-size:106px;font-weight:675;line-height:1.21;letter-spacing:.3px}
+h1 span {display:block;color:var(--blue)}
+.english {display:table;margin:31px 0 0;font:420 36px/1.3 "Segoe UI Variable Text","Segoe UI";color:#485b79;letter-spacing:-.8px}
+.features {display:table;margin:80px 0 0;font-size:35px;font-weight:515;letter-spacing:1.5px;color:#233858}
+.features i {font:800 34px/1 "Segoe UI";padding:0 10px;color:#2059f0}
+.caption {position:absolute;left:1071px;bottom:28px;display:table;font-size:22px;font-weight:460;color:#eff6ff;letter-spacing:0.5px}
+.caption span {font:500 21px/1 "Segoe UI";letter-spacing:0}
+.device {position:absolute;left:1026px;top:34px;width:366px;height:784px;padding:12px;border-radius:62px;background:#0f1522;transform:rotate(6deg) scale(.976);
+ box-shadow:inset 0 0 1px 2px #1b202c,inset 0 0 1px 4px #00030c,0 1px 1px 2px #d0e1fa,0 3px 0 3px #99a7c2,0 4px 1px 4px #7684a0,
+ 0 9px 22px -4px #04153e40,12px 26px 46px -12px #00165666,48px 52px 73px -22px #02236866}
+.device:before {content:"";position:absolute;inset:-2px;border-radius:64px;background:linear-gradient(136deg,#73839b 3%,#fff 8%,#b6bfd4 12%,#52637a 20%,#fafbfe 47%,#647793 66%,#252e41 83%,#f5faff 97%);padding:3px;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude}
+.device .edge {position:absolute;right:-4px;top:185px;width:4px;height:78px;background:linear-gradient(90deg,#4e5a73,#ced7e6 45%,#aaaec6 78%,#37425d);border-radius:0 3px 3px 0;box-shadow:0 1px 1px #04184166}
+.device .power {top:301px;height:42px}
+.device img {width:342px;height:760px;display:block;border-radius:51px;background:white}
+</style>
+<main>
+<svg class="scene" viewBox="0 0 1600 900" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="foam" x1="937" y1="290" x2="1422" y2="837" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eaf3ff"/><stop offset=".28" stop-color="#c2d9ff"/><stop offset=".53" stop-color="#fff"/><stop offset=".79" stop-color="#98c2ff"/><stop offset="1" stop-color="#85b4f6"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="985" y1="229" x2="1199" y2="812" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d6eaff"/><stop offset=".35" stop-color="#8ebdff"/><stop offset=".68" stop-color="#4586ff"/><stop offset="1" stop-color="#1e55ef"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="945" y1="592" x2="1528" y2="946" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6dadff"/><stop offset=".26" stop-color="#3473ff"/><stop offset=".61" stop-color="#0e36c5"/><stop offset="1" stop-color="#1851e8"/>
+    </linearGradient>
+    <linearGradient id="back" x1="1540" y1="161" x2="1657" y2="824" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2c7aff"/><stop offset=".47" stop-color="#144deb"/><stop offset=".79" stop-color="#092899"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="888" y1="640" x2="1360" y2="614" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".1"/><stop offset=".17" stop-color="white" stop-opacity=".8"/><stop offset=".44" stop-color="white" stop-opacity=".33"/><stop offset="1" stop-color="white" stop-opacity=".09"/>
+    </linearGradient>
+    <filter id="cast" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="40"/></filter>
+    <path id="outer" d="M580 955C987 829 794 508 1022 258C1246 13 1534 149 1741 -213V946Z"/>
+  </defs>
+  <use href="#outer" fill="#6b97e1" opacity=".22" filter="url(#cast)"/>
+  <use href="#outer" fill="url(#foam)" stroke="#fff" stroke-width="2"/>
+  <path d="M570 976C1025 842 829 469 1095 263C1290 112 1481 168 1660 -18V940Z" fill="url(#glaze)" stroke="#fff" stroke-width="1.2"/>
+  <path d="M994 935C1080 492 1466 620 1670 9V940Z" fill="url(#back)"/>
+  <path d="M544 973C1127 867 814 572 1232 555C1456 546 1622 722 1773 127V960Z" fill="url(#blue)" stroke="url(#edge)" stroke-width="1.5"/>
+</svg>
+<section class="copy">
+  <p class="signature" data-word>栖密 <b>/</b> <span lang="en">Qimi</span></p>
+  <h1 data-word>密码留在本地，<span>轻松留给日常。</span></h1>
+  <p class="english" lang="en" data-word>Passwords stay local. Everyday life feels lighter.</p>
+  <p class="features" data-word>离线保存 <i>·</i> 主密码保护 <i>·</i> 快速查找</p>
+</section>
+<figure class="device" aria-label="白瓷版密码库列表">
+  <i class="edge"></i><i class="edge power"></i>
+  <img alt="栖密内的六条合成账号，密码均以圆点遮盖。" width="342" height="760" src="qimi-list.png">
+</figure>
+<p class="caption" data-word>合成数据演示 / <span lang="en">Demo data</span></p>
+</main>
+</html>

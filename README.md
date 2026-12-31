@@ -4,25 +4,29 @@
 
 [项目主页](https://chenzhiyong1994.github.io/qimi/) · [GitHub](https://github.com/chenzhiyong1994/qimi) · [问题反馈](https://github.com/chenzhiyong1994/qimi/issues)
 
-[1.0.0 发行页](https://github.com/chenzhiyong1994/qimi/releases/tag/v1.0.0) · [下载 Android APK](https://github.com/chenzhiyong1994/qimi/releases/download/v1.0.0/qimi-1.0.0.apk) · [发行说明与安装边界](docs/releases/1.0.0.md)
+[1.1.0 发行页](https://github.com/chenzhiyong1994/qimi/releases/tag/v1.1.0) · [下载 Android APK](https://github.com/chenzhiyong1994/qimi/releases/download/v1.1.0/qimi-1.1.0.apk) · [更新说明与校验值](docs/releases/1.1.0.md)
 
 **密码留在本地，轻松留给日常。**
 
-![栖密产品宣传：密码留在本地，轻松留给日常](assets/promo/qimi-banner.png)
+![栖密白瓷版密码库和底部搜索栏，使用虚构示例](assets/promo/qimi-banner.png)
 
-栖密是一款面向 Android 的开源本地密码管理应用，用主密码保护账号资料，让记录、查找和手动取用更顺手。应用不申请 `INTERNET` 权限，不接入云账户、云同步、联网埋点或远程图标。
+栖密是一款开源的 Android 本地密码管理器。用主密码解锁，就能记录、查找和复制账号与密码。应用不申请 `INTERNET` 权限，无需注册，没有云同步、联网埋点或远程图标。
 
-**1.0.0** 提供本地建库、记录编辑、密码生成与手动取用，工程范围对应 S1 及其增量。正式版本号不表示完整 MVP 或安全验收完成：备份恢复、草稿、生物识别和自动填充尚未实现，完整安全审查与系统云备份 / 设备迁移实测尚未完成。请只使用合成资料测试，勿用于保管真实密码。实现、验证和实际发布状态见[项目状态](docs/project-status.md)与[验证记录](docs/validation-s1.md)。
+**1.1.0 · 白瓷**　打开密码库，第一屏就是账号列表。搜索和新增移到底部，复制按钮紧挨对应内容，输入错误会在字段旁提示。[查看界面与交互](docs/experience-spec.md#10s1-当前界面实现)
+
+已有 1.0.0 正式版时，直接安装新 APK。**请勿卸载旧版或清除数据。** 开发版 `.dev` 与正式版的密码库相互独立。
+
+**请只用虚构资料测试，勿保存真实密码。** 目前没有备份恢复，忘记主密码无法找回。完整安全审查、系统云备份与设备迁移排除实测仍待完成。详见[项目状态](docs/project-status.md)与[验证记录](docs/validation-s1.md)。
 
 ## 当前能力
 
-本地源码已采用「白瓷」界面。搜索和新增固定在列表底部，详情可直接复制，表单在相应字段提示错误。上面的 1.0.0 安装包和公开截图仍为此前版本。详见[界面与交互](docs/experience-spec.md#10s1-当前界面实现)。
+适用于 Android 10 及以上版本，应用界面为简体中文。
 
 - 创建本地加密密码库，以主密码解锁。
-- 新增或从详情编辑名称、账号、密码、网址与备注，保留原值；保存才更新原记录。
-- 新增或编辑账号时自动生成密码：简单 / 普通 / 复杂三档，默认普通；高级自定义可选复杂程度、8–128 位长度与字符类型，候选确认使用后才填入表单。
-- 搜索记录，列表仅展示名称与固定密码遮罩；进入详情核对账号，按需显示或复制密码。
-- 主动锁定与后台锁定，密码定时隐藏和敏感剪贴板清理。
+- 新增或编辑记录时，只需填名称和密码。账号、网址和备注可选，保存后生效。
+- 生成密码时可选简单、普通或复杂，默认普通 20 位。高级模式可选字符类型与 8–128 位长度。选用后仍需保存。
+- 按名称、账号或域名搜索。列表只显示名称和固定长度的密码遮罩，进入详情后可查看或复制。
+- 可主动锁定，退到后台也会锁定。显示的密码约 10 秒后隐藏，应用会尝试清理自己复制的内容。
 - 原生 Compose 界面支持深色模式和系统字号。图标随包提供，账号图形只根据名称在本机绘制。
 
 密码库使用 KDBX 4.1，保存过程包含候选复验、原子提交与失败回退。参数、数据保真和兼容边界见[密码库核心契约](vault-core/README.md)。外部 KDBX 互操作尚未验证。
@@ -59,7 +63,7 @@ Linux / macOS，在配置好同样的 JDK 与 SDK 后运行 Gradle Wrapper：
   --no-daemon --console=plain
 ```
 
-默认构建的 Debug APK 输出至 `app/build/outputs/apk/debug/app-debug.apk`；未签名 Release 输出至 `app/build/outputs/apk/release/app-release-unsigned.apk`。分发文件名为 `qimi-1.0.0.apk`，签名打包单独执行，签名资料保存在仓库外。版本、依赖校验、重建和设备测试步骤见[开发文档](docs/development.md)。设备测试会重建合成夹具，只可在专用合成测试模拟器上执行。
+默认构建的 Debug APK 输出至 `app/build/outputs/apk/debug/app-debug.apk`，未签名 Release 输出至 `app/build/outputs/apk/release/app-release-unsigned.apk`。分发文件名为 `qimi-1.1.0.apk`，签名打包单独执行，签名资料保存在仓库外。版本、依赖校验、重建和设备测试步骤见[开发文档](docs/development.md)。设备测试会重建合成夹具，只可在专用合成测试模拟器上执行。
 
 Debug 的标准 Android Emulator 解锁页提供“一键解锁测试库”，仅适用于已有合成夹具口令的密码库。它仍经过正常认证，不创建或覆盖密码库；Release 不包含该按钮或合成口令。
 

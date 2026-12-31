@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#244d3c">
-  <meta name="description" content="栖密 Qimi 1.0.0，开源 Android 本地密码管理应用。记录与编辑账号，按你的规则生成密码。查看真实界面、安装包与当前限制。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="栖密 1.1.0 是开源的 Android 本地密码管理器。了解白瓷界面、账号管理与密码生成，查看 APK 和使用限制。当前仅供合成资料测试。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="栖密 · Qimi">
   <meta property="og:title" content="栖密 Qimi — 密码留在本地，轻松留给日常。">
-  <meta property="og:description" content="栖密 Qimi 1.0.0，开源 Android 本地密码管理应用。记录与编辑账号，按你的规则生成密码。查看真实界面、安装包与当前限制。">
+  <meta property="og:description" content="栖密 1.1.0 是开源的 Android 本地密码管理器。了解白瓷界面、账号管理与密码生成，查看 APK 和使用限制。当前仅供合成资料测试。">
   <meta property="og:url" content="https://chenzhiyong1994.github.io/qimi/">
   <meta property="og:image" content="https://chenzhiyong1994.github.io/qimi/assets/qimi-banner.png">
-  <meta property="og:image:alt" content="栖密本地密码管理应用的品牌宣传插画">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta property="og:image:alt" content="栖密 Qimi 白瓷密码库合成示例，支持离线保存、主密码保护和快速查找。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://chenzhiyong1994.github.io/qimi/">
   <link rel="icon" href="assets/qimi-symbol.svg" type="image/svg+xml">
@@ -21,59 +23,206 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
-  <header class="site-header page-width">
-    <a class="wordmark" href="#" aria-label="栖密 Qimi 首页" data-i18n-aria="homeLabel"><img src="assets/qimi-symbol.svg" width="34" height="34" alt=""><span lang="zh-CN">栖密</span><span class="wordmark-latin" lang="en">QIMI</span></a>
-    <nav class="primary-nav" aria-label="主导航" data-i18n-aria="navLabel"><a href="#experience" data-i18n="navProduct">产品体验</a><a href="#local" data-i18n="navLocal">为何本地</a><a href="#release" data-i18n="navRelease">版本与下载</a></nav>
-    <div class="language-switch" role="group" aria-label="选择语言" data-i18n-aria="languageLabel"><button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button></div>
+  <header id="top" class="site-header page-width" tabindex="-1">
+    <a class="wordmark" href="#top" aria-label="栖密 Qimi 首页" data-i18n-aria="homeLabel"><img src="assets/qimi-symbol.svg" width="34" height="34" alt=""><span lang="zh-CN">栖密</span><span class="wordmark-latin" lang="en">QIMI</span></a>
+    <nav class="primary-nav" aria-label="主导航" data-i18n-aria="navLabel">
+      <a href="#experience" data-i18n="navProduct">功能体验</a>
+      <a href="#local" data-i18n="navLocal">本地存储</a>
+      <a href="#release" data-i18n="navRelease">版本与下载</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="选择语言" data-i18n-aria="languageLabel">
+      <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
+      <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero page-width" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-pill" href="#release"><span class="status-dot" aria-hidden="true"></span><span data-i18n="releasePill">认识栖密 1.0.0</span><span aria-hidden="true">↗</span></a>
-        <p class="eyebrow" data-i18n="heroEyebrow">ANDROID · 本地密码管理 · 开源</p>
-        <h1 id="hero-title"><span data-i18n="heroLine1">密码留在本地，</span><span class="hero-second-line" data-i18n="heroLine2">轻松留给日常。</span></h1>
-        <p class="hero-description" data-i18n="heroDescription">给零散的账号一个安静的归处。记录、编辑、生成密码，在熟悉的手机里，从容处理日常的小事。</p>
-        <div class="hero-actions"><a class="button button-primary" href="https://github.com/chenzhiyong1994/qimi/releases/download/v1.0.0/qimi-1.0.0.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span data-i18n="downloadApk">下载 Android 版</span></a><a class="text-link" href="#experience"><span data-i18n="explore">看看实际体验</span><span aria-hidden="true">↓</span></a></div>
-        <p class="release-note"><span>v1.0.0 · Android 10+</span><a href="#limits" data-i18n="readLimits">下载前了解当前限制</a></p>
+        <a class="release-pill" href="#release">
+          <span data-i18n="releasePill">栖密 1.1.0 · 白瓷</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <h1 id="hero-title"><span data-i18n="heroLine1">密码留在本地，</span> <span class="hero-second-line" data-i18n="heroLine2">轻松留给日常。</span></h1>
+        <p class="hero-description" data-i18n="heroDescription">栖密是一款开源的 Android 密码管理器。无需注册，离线就能整理账号、生成和查找密码。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/chenzhiyong1994/qimi/releases/download/v1.1.0/qimi-1.1.0.apk" aria-describedby="limits-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="downloadApk">下载 Android 版</span></a>
+          <a class="text-link" href="#experience"><span data-i18n="explore">看实际界面</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
+        <p class="release-note">
+          <span>Android 10+</span>
+          <a href="#limits" data-i18n="readLimits">仅供合成资料测试，勿存真实密码</a>
+        </p>
       </div>
       <figure class="hero-visual">
-        <div class="hero-orbit" aria-hidden="true"></div><span class="visual-label" aria-hidden="true">A QUIET SPACE<br>FOR YOUR PASSWORDS.</span>
-        <div class="phone hero-phone"><img src="assets/qimi-list.png" width="1080" height="2400" fetchpriority="high" alt="栖密 1.0.0 密码库：合成示例记录只显示名称和隐藏的密码" data-i18n-alt="listAlt"></div>
-        <figcaption class="hero-caption"><span class="caption-mark" aria-hidden="true">↳</span><div><strong data-i18n="heroCaption">整齐一点，轻松一点。</strong><span data-i18n="screensNote">1.0.0 真实界面 · 合成资料示例</span></div></figcaption>
+        <div class="hero-art">
+          <div class="hero-orbit" aria-hidden="true">
+            <svg class="orbit-tile mail" viewBox="0 0 56 56">
+              <rect width="56" height="56" rx="16" fill="#E8F0FF"/>
+              <path fill="#1E57F6" d="M10 20.8a5.4 5.4 0 0 1 5.4-5.4h25.2a5.4 5.4 0 0 1 5.4 5.4v14.4a5.4 5.4 0 0 1-5.4 5.4H15.4a5.4 5.4 0 0 1-5.4-5.4Z"/>
+              <path fill="#3372FE" d="M11.3 38.75 23 27.8l5 3.5 5-3.5 11.7 10.95a5.35 5.35 0 0 1-4.1 1.85H15.4a5.35 5.35 0 0 1-4.1-1.85Z"/>
+              <path fill="#629DFF" d="M10.25 19.5q1.05-4.1 5.15-4.1h25.2q4.1 0 5.15 4.1L31 30.15q-3 2.4-6 0Z"/>
+              <path fill="none" stroke="#EFF6FF" stroke-width="2.45" d="M10.2 19.6 24.8 30.25q3.2 2.4 6.4 0L45.8 19.6"/>
+            </svg>
+            <svg class="orbit-tile spark" viewBox="0 0 56 56">
+              <rect width="56" height="56" rx="16" fill="#EFE9FF"/>
+              <path fill="#8754FA" d="M28 9Q28 28 47 28Q28 28 28 47Q28 28 9 28Q28 28 28 9Z"/>
+              <path fill="#6B43EB" d="M28 9Q28 28 47 28H28Z"/>
+              <path fill="#A07CFF" d="M28 47Q28 28 9 28H28Z"/>
+              <path fill="#7240FA" d="M9 28Q28 28 28 9V28Z"/>
+              <circle fill="#936CFF" cx="40" cy="15.5" r="3.6"/>
+            </svg>
+            <svg class="orbit-tile bookmark" viewBox="0 0 56 56">
+              <rect width="56" height="56" rx="16" fill="#FFF2DC"/>
+              <path fill="#FFBE4E" d="M26 12h11a4 4 0 0 1 4 4v23l-9-5.9-10 5.9V16a4 4 0 0 1 4-4Z"/>
+              <path fill="#FF8819" d="M18 16h12a4 4 0 0 1 4 4v24l-10-6.3L14 44V20a4 4 0 0 1 4-4Z"/>
+              <path fill="#FC6F13" d="M22 16h8a4 4 0 0 1 4 4v14.4l-2-1.3-10 5.9Z"/>
+            </svg>
+          </div>
+          <div class="phone hero-phone">
+            <img src="assets/qimi-list.png" width="1080" height="2400" fetchpriority="high" alt="栖密 1.1.0 密码库，六条合成记录的密码均隐藏。底部可搜索或新增账号。" data-i18n-alt="listAlt">
+          </div>
+        </div>
+        <figcaption data-i18n="screensNote">1.1.0 实际界面 · 合成示例数据</figcaption>
       </figure>
     </section>
-    <div class="principles page-width" aria-label="产品原则" data-i18n-aria="principlesLabel">
-      <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span data-i18n="principle1">密码库只在本机</span></p>
-      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M7 7a5 5 0 0 1 9 2 4 4 0 0 1 4 6M6 9a4 4 0 0 0 0 8h10"/></svg><span data-i18n="principle2">无需云账户与同步</span></p>
-      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span data-i18n="principle3">源码开放，边界透明</span></p>
-    </div>
+    <ul class="principles page-width" aria-label="产品特点" data-i18n-aria="principlesLabel">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+        <span data-i18n="principle1">本机加密存储</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M7 7a5.7 5.7 0 0 1 10.3 2 4.5 4.5 0 0 1 3 7M6 9a4.5 4.5 0 0 0 0 9h11"/></svg>
+        <span data-i18n="principle2">不申请联网权限</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+        <span data-i18n="principle3">源代码开放</span>
+      </li>
+    </ul>
     <section id="experience" class="experience-section page-width" aria-labelledby="experience-title">
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="productIndex">01 / 日常，简单一点</p><h2 id="experience-title" data-i18n="productTitle">从记下来，<br>到用得上。</h2></div><p class="section-description" data-i18n="productDescription">把账号、密码、网址和备注收在一起。需要改动时随手编辑，需要新密码时按你的规则生成。</p></div>
-      <div class="showcase">
-        <div class="feature-tabs" role="tablist" aria-label="查看应用功能" aria-orientation="vertical" data-i18n-aria="featuresLabel">
-          <button class="feature-tab" id="tab-edit" type="button" role="tab" aria-controls="panel-edit" aria-selected="true" tabindex="0"><span class="feature-number" aria-hidden="true">01</span><span class="feature-copy"><span class="feature-title" data-i18n="editTitle">记下，也方便修改。</span><span class="feature-text" data-i18n="editText">保存过的账号也能继续编辑。五项内容，一张表单；取消修改，原记录依然保留。</span><span class="feature-meta" data-i18n="editMeta">新增记录 / 编辑记录</span></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
-          <button class="feature-tab" id="tab-generate" type="button" role="tab" aria-controls="panel-generate" aria-selected="false" tabindex="-1"><span class="feature-number" aria-hidden="true">02</span><span class="feature-copy"><span class="feature-title" data-i18n="generateTitle">新密码，按你的规则。</span><span class="feature-text" data-i18n="generateText">简单、普通、复杂，三档任选。也可开启高级自定义，设置长度与字符类型，再选用生成结果。</span><span class="feature-meta" data-i18n="generateMeta">默认普通 / 高级自定义 8–128 位</span></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
-          <button class="feature-tab" id="tab-detail" type="button" role="tab" aria-controls="panel-detail" aria-selected="false" tabindex="-1"><span class="feature-number" aria-hidden="true">03</span><span class="feature-copy"><span class="feature-title" data-i18n="detailTitle">需要时，找到再取用。</span><span class="feature-text" data-i18n="detailText">按名称、账号或网址域名搜索。列表隐藏密码，详情中按需显示、复制，用完再锁好。</span><span class="feature-meta" data-i18n="detailMeta">本地搜索 / 按需查看与复制</span></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="productIndex">功能体验</p>
+        <h2 id="experience-title" data-i18n="productTitle">从记录到取用</h2>
+        <p data-i18n="productDescription">在同一份记录里管理账号、密码、网址和备注。</p>
+      </div>
+      <div class="feature-tabs" role="tablist" aria-orientation="vertical" aria-label="选择功能查看实际界面" data-i18n-aria="featuresLabel">
+        <button class="feature-tab" id="tab-edit" type="button" role="tab" aria-controls="panel-edit" aria-selected="true" tabindex="0">
+          <span class="feature-number" aria-hidden="true">01</span>
+          <span class="feature-copy">
+            <span class="feature-title" data-i18n="editTitle">编辑账号</span>
+            <span class="feature-text" data-i18n="editText">新建和编辑共用一张表单。网址和备注按需展开，放弃修改会保留原记录。</span>
+          </span>
+          <svg class="feature-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button class="feature-tab" id="tab-generate" type="button" role="tab" aria-controls="panel-generate" aria-selected="false" tabindex="-1">
+          <span class="feature-number" aria-hidden="true">02</span>
+          <span class="feature-copy">
+            <span class="feature-title" data-i18n="generateTitle">生成密码</span>
+            <span class="feature-text" data-i18n="generateText">简单、普通、复杂三档可选，默认普通 20 位。高级模式可选字符类型和 8–128 位长度。</span>
+          </span>
+          <svg class="feature-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button class="feature-tab" id="tab-detail" type="button" role="tab" aria-controls="panel-detail" aria-selected="false" tabindex="-1">
+          <span class="feature-number" aria-hidden="true">03</span>
+          <span class="feature-copy">
+            <span class="feature-title" data-i18n="detailTitle">查看详情</span>
+            <span class="feature-text" data-i18n="detailText">按名称、账号或域名搜索。打开详情，可分别复制账号和密码，也可短暂查看密码。</span>
+          </span>
+          <svg class="feature-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="showcase-stage">
+        <section id="panel-edit" class="screen-panel" role="tabpanel" aria-labelledby="tab-edit" tabindex="0">
+          <p class="mobile-description" data-i18n="editText">新建和编辑共用一张表单。网址和备注按需展开，放弃修改会保留原记录。</p>
+          <figure>
+            <div class="phone showcase-phone">
+              <img src="assets/qimi-edit.png" width="1080" height="2400" loading="lazy" alt="编辑个人邮箱记录，密码隐藏，网址与备注已展开。" data-i18n-alt="editAlt">
+            </div>
+            <figcaption data-i18n="editCaption">锁定后，未保存的修改会丢失。</figcaption>
+          </figure>
+        </section>
+        <section id="panel-generate" class="screen-panel" role="tabpanel" aria-labelledby="tab-generate" tabindex="0" hidden>
+          <p class="mobile-description" data-i18n="generateText">简单、普通、复杂三档可选，默认普通 20 位。高级模式可选字符类型和 8–128 位长度。</p>
+          <figure>
+            <div class="phone showcase-phone">
+              <img src="assets/qimi-generator.png" width="1080" height="2400" loading="lazy" alt="密码生成面板选中普通模式，候选密码为 20 位，默认隐藏。" data-i18n-alt="generatorAlt">
+            </div>
+            <figcaption data-i18n="generateCaption">选用后还需保存，网站密码不会随之更改。</figcaption>
+          </figure>
+        </section>
+        <section id="panel-detail" class="screen-panel" role="tabpanel" aria-labelledby="tab-detail" tabindex="0" hidden>
+          <p class="mobile-description" data-i18n="detailText">按名称、账号或域名搜索。打开详情，可分别复制账号和密码，也可短暂查看密码。</p>
+          <figure>
+            <div class="phone showcase-phone">
+              <img src="assets/qimi-detail.png" width="1080" height="2400" loading="lazy" alt="个人邮箱详情，账号和密码旁分别有复制按钮，密码默认隐藏。" data-i18n-alt="detailAlt">
+            </div>
+            <figcaption data-i18n="detailCaption">显示的密码约 10 秒后自动隐藏。</figcaption>
+          </figure>
+        </section>
+      </div>
+    </section>
+    <section id="local" class="local-section" aria-labelledby="local-title">
+      <div class="local-inner page-width">
+        <div class="local-intro">
+          <p class="eyebrow" data-i18n="localIndex">本地存储</p>
+          <h2 id="local-title" data-i18n="localTitle">密码库留在手机里</h2>
+          <p data-i18n="localDescription">栖密不申请联网权限，不提供云同步。无需注册账号，也没有可供恢复的云端副本。</p>
+          <a class="text-link" href="https://github.com/chenzhiyong1994/qimi"><span data-i18n="viewSource">在 GitHub 查看源码</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
         </div>
-        <div class="showcase-stage">
-          <section id="panel-edit" class="screen-panel" role="tabpanel" aria-labelledby="tab-edit" tabindex="0"><div class="screen-heading"><span class="screen-kicker" data-i18n="screenKicker">在栖密里</span><span class="screen-count" aria-hidden="true">01 / 03</span></div><figure><div class="phone showcase-phone"><img src="assets/qimi-edit.png" width="1080" height="2400" loading="lazy" alt="栖密 1.0.0 编辑账号表单，已填写合成名称和账号，密码保持隐藏" data-i18n-alt="editAlt"></div><figcaption data-i18n="editCaption">改动之前，内容都在。</figcaption></figure></section>
-          <section id="panel-generate" class="screen-panel" role="tabpanel" aria-labelledby="tab-generate" tabindex="0" hidden><div class="screen-heading"><span class="screen-kicker" data-i18n="screenKicker">在栖密里</span><span class="screen-count" aria-hidden="true">02 / 03</span></div><figure><div class="phone showcase-phone"><img src="assets/qimi-generator.png" width="1080" height="2400" loading="lazy" alt="栖密 1.0.0 高级密码生成面板，可设置复杂度、长度与字符类型，候选密码保持隐藏" data-i18n-alt="generatorAlt"></div><figcaption data-i18n="generateCaption">长度与组合，自己决定。</figcaption></figure></section>
-          <section id="panel-detail" class="screen-panel" role="tabpanel" aria-labelledby="tab-detail" tabindex="0" hidden><div class="screen-heading"><span class="screen-kicker" data-i18n="screenKicker">在栖密里</span><span class="screen-count" aria-hidden="true">03 / 03</span></div><figure><div class="phone showcase-phone"><img src="assets/qimi-detail.png" width="1080" height="2400" loading="lazy" alt="栖密 1.0.0 账号详情，提供编辑、显示和复制操作，密码保持隐藏" data-i18n-alt="detailAlt"></div><figcaption data-i18n="detailCaption">默认隐藏，需要时再查看。</figcaption></figure></section>
+        <div class="local-details">
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="5.5"/><path d="M11.6 12.4 3 21m3-3 2.5 2.5m.5-5.5 2.5 2.5"/></svg>
+            <div><h3 data-i18n="local1Title">用主密码解锁</h3><p data-i18n="local1Text">账号、密码、网址和备注都保存在本机加密库里。主密码遗失后无法找回。</p></div>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <div><h3 data-i18n="local2Title">离开时自动锁定</h3><p data-i18n="local2Text">切到后台或长时间未操作时，密码库会自动锁定。轻点锁形图标也能立即上锁。</p></div>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2m-7 8h6m-6 4h4"/></svg>
+            <div><h3 data-i18n="local3Title">复制后尝试清理</h3><p data-i18n="local3Text">复制约 30 秒后或锁定时，栖密会尝试清除本次复制的内容。系统限制可能阻止清理。</p></div>
+          </article>
         </div>
       </div>
-      <p class="screens-note" data-i18n="screensNote">1.0.0 真实界面 · 合成资料示例</p>
     </section>
-    <section id="local" class="local-section" aria-labelledby="local-title"><div class="local-inner page-width">
-      <div class="local-intro"><p class="eyebrow" data-i18n="localIndex">02 / 留在你的设备里</p><h2 id="local-title" data-i18n="localTitle">少一份连接，<br>多一份自主。</h2><p data-i18n="localDescription">栖密从本地出发。不需要注册云账户，App 不申请网络权限，也不接入云同步。</p><a class="light-link" href="https://github.com/chenzhiyong1994/qimi" data-i18n="viewSource">到 GitHub 查看源码 ↗</a></div>
-      <div class="local-details"><article><span aria-hidden="true">01</span><div><h3 data-i18n="local1Title">一把主密码，本地加密保存。</h3><p data-i18n="local1Text">账号、密码、网址与备注保存在本机加密库中，由你的主密码解锁。</p></div></article><article><span aria-hidden="true">02</span><div><h3 data-i18n="local2Title">暂时离开，也记得锁好。</h3><p data-i18n="local2Text">支持主动锁定与后台锁定。显示的密码会定时隐藏，敏感剪贴板按规则清理。</p></div></article><article><span aria-hidden="true">03</span><div><h3 data-i18n="local3Title">实现与边界，都公开。</h3><p data-i18n="local3Text">源码、验证记录和待完成事项可查阅。本地存储不等于全部安全验证已经完成。</p></div></article></div>
-    </div></section>
     <section id="release" class="release-section page-width" aria-labelledby="release-title">
-      <div class="release-summary"><p class="eyebrow" data-i18n="releaseIndex">03 / 从这个版本开始</p><h2 id="release-title" data-i18n="releaseTitle">栖密，与你见面。</h2><p class="version-number">1.0.0<span>ANDROID 10+</span></p><a class="button button-primary" href="https://github.com/chenzhiyong1994/qimi/releases/download/v1.0.0/qimi-1.0.0.apk"><span data-i18n="downloadApk">下载 Android 版</span><span aria-hidden="true">↓</span></a><a class="text-link release-notes" href="https://github.com/chenzhiyong1994/qimi/releases/tag/v1.0.0" data-i18n="releaseNotes">发行说明与文件校验 ↗</a></div>
-      <div class="release-details"><p class="release-intro" data-i18n="releaseIntro">已支持本地建库、新增与编辑、密码生成、搜索、显示与复制。下一步，继续完善离线备份与恢复。</p><aside id="limits" class="limits" aria-labelledby="limits-title"><span class="note-label" data-i18n="limitsLabel">使用之前</span><h3 id="limits-title" data-i18n="limitsTitle">请先了解当前边界。</h3><p data-i18n="limitsText">备份恢复、草稿、生物识别与自动填充尚未提供。完整安全审查、系统云备份与设备迁移排除实测仍未完成。</p><p class="limits-important" data-i18n="limitsImportant">当前请仅使用合成资料测试，勿保管真实密码。</p></aside><a class="text-link" href="https://github.com/chenzhiyong1994/qimi/blob/main/docs/project-status.md" data-i18n="readProgress">查看实现与验证记录 ↗</a></div>
+      <div class="release-summary">
+        <p class="eyebrow" data-i18n="releaseIndex">版本与下载</p>
+        <h2 id="release-title" data-i18n="releaseTitle">栖密 1.1.0</h2>
+        <p class="version-number">Android 10+ · APK · Build 3</p>
+        <p data-i18n="releaseIntro">全新白瓷界面，搜索和新增移到底部。升级请直接安装新版，勿卸载旧版或清除数据。</p>
+        <a class="button button-primary" href="https://github.com/chenzhiyong1994/qimi/releases/download/v1.1.0/qimi-1.1.0.apk" aria-describedby="limits-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="downloadApk">下载 Android 版</span></a>
+        <div class="release-links">
+          <a class="text-link" href="https://github.com/chenzhiyong1994/qimi/releases/tag/v1.1.0"><span data-i18n="releaseNotes">发行说明</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <a class="text-link" href="https://github.com/chenzhiyong1994/qimi/releases/download/v1.1.0/SHA256SUMS.txt"><span data-i18n="checksum">SHA-256 校验清单</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </div>
+      </div>
+      <aside id="limits" class="limits" aria-labelledby="limits-title" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></svg>
+        <h3 id="limits-title" data-i18n="limitsTitle">仅用合成资料测试</h3>
+        <p class="limits-important" data-i18n="limitsImportant">请勿保管真实密码。卸载应用或清除数据会删除本机密码库。</p>
+        <p data-i18n="limitsText">暂不支持备份恢复、草稿、生物识别和自动填充。完整安全审查尚未完成，仍需实测能否排除系统云备份和设备迁移。</p>
+        <a class="text-link" href="https://github.com/chenzhiyong1994/qimi/blob/main/docs/project-status.md"><span data-i18n="readProgress">查看实现与验证记录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      </aside>
     </section>
-    <section class="contribute-section page-width" aria-labelledby="contribute-title"><div><p class="eyebrow" data-i18n="contributeEyebrow">公开构建，一起参与</p><h2 id="contribute-title" data-i18n="contributeTitle">一起，把日常打磨得更好。</h2><p data-i18n="contributeText">欢迎反馈问题，或贡献代码、测试与文档。反馈中请只使用合成资料。</p></div><a class="button button-outline" href="https://github.com/chenzhiyong1994/qimi" data-i18n="githubAction">在 GitHub 参与 ↗</a></section>
+    <section class="contribute-section page-width" aria-labelledby="contribute-title">
+      <div>
+        <h2 id="contribute-title" data-i18n="contributeTitle">参与栖密</h2>
+        <p data-i18n="contributeText">欢迎反馈问题，或贡献代码、测试与文档。反馈时请只使用合成资料。</p>
+      </div>
+      <a class="button button-outline" href="https://github.com/chenzhiyong1994/qimi"><span data-i18n="githubAction">前往 GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </section>
   </main>
-  <footer class="site-footer page-width"><a class="wordmark" href="#" aria-label="栖密 Qimi 首页" data-i18n-aria="homeLabel"><img src="assets/qimi-symbol.svg" width="28" height="28" alt=""><span lang="zh-CN">栖密</span><span class="wordmark-latin" lang="en">QIMI</span></a><p data-i18n="footerTagline">密码留在本地，轻松留给日常。</p><div class="footer-links"><a href="https://github.com/chenzhiyong1994/qimi/blob/main/README.md" data-language-readme>README ↗</a><a href="https://github.com/chenzhiyong1994/qimi/blob/main/LICENSE">Apache-2.0 ↗</a></div></footer>
+  <footer class="site-footer page-width">
+    <a class="wordmark" href="#top" aria-label="栖密 Qimi 首页" data-i18n-aria="homeLabel"><img src="assets/qimi-symbol.svg" width="34" height="34" alt=""><span lang="zh-CN">栖密</span><span class="wordmark-latin" lang="en">QIMI</span></a>
+    <p data-i18n="footerTagline">密码留在本地，轻松留给日常。</p>
+    <div class="footer-links">
+      <a href="https://github.com/chenzhiyong1994/qimi/blob/main/README.md" data-language-readme>README <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <a href="https://github.com/chenzhiyong1994/qimi/blob/main/LICENSE">Apache-2.0 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </div>
+  </footer>
   <p id="language-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
 </body>
 </html>
