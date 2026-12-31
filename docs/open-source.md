@@ -91,3 +91,9 @@ pwsh -NoProfile -File scripts/check-docs.ps1
 [GitHub Release 1.1.0](https://github.com/chenzhiyong1994/qimi/releases/tag/v1.1.0) 于 2027-01-01 05:52:06（Asia/Shanghai）发布，ID `505870130`，非草稿、非预发布，标为 Latest。签名 APK、SHA-256 清单与公开证书摘要均通过草稿、正式发布与匿名下载核对。[发行说明](releases/1.1.0.md)和[验证记录](validation-s1.md#110-正式签名制品验证)列出校验值、安装证据和已知限制。
 
 新主页沿用原网址。双语 README 与网页使用[白瓷封面及四张实测图](../assets/promo/README.md)，账号均为合成数据。文字、图形与交互配合展示本地保存、搜索、新增、编辑、生成和取用，下载前提示版本限制。模板初次导出与封面存在极小的光栅化差异。图片解码后再等待两帧，三次导出的 PNG 均与定稿逐字节一致。
+
+主页提交 `5ef09b2bf40a9a0f61cee1462976dc324949e1b1` 审计覆盖 1 个提交、17 个新增对象。5 张 PNG 经逐张检查画面、数据块与部署副本后通过，无阻断项。守门器精确发布 main，远端回读一致。[Pages 运行](https://github.com/chenzhiyong1994/qimi/actions/runs/53044652628)于 05:57（Asia/Shanghai）完成，[原网址](https://chenzhiyong1994.github.io/qimi/)强制 HTTPS。HTML、CSS、JS、品牌 SVG 和 5 张 PNG 分别返回 HTTP 200，SHA-256 与本地发布源完全一致。仓库 About、双语 README 的主页入口一致，GitHub 实际渲染中能找到封面、语言互链和新版下载地址。GitHub 凭据扫描未关闭告警为 0。
+
+本地首轮复查遇到 4 份文本统一为 LF，完整性检查检测到文件变化，该轮不计通过。确认仅换行差异后重新执行。Edge 159 桌面浏览器分别在本地和原 HTTPS 网址检查中文与英文、1440 / 768 / 390 / 320 像素和 3 个功能面板。24 组画面无横向溢出，线上与本地 24 张截图逐字节一致。19 组导航与语言、8 组键盘与减少动态效果、强制高对比、禁用脚本的中文回退和页内焦点均通过。未记录控制台、页面或请求错误。已查看线上中文窄屏、英文桌面与生成器画面。
+
+另在 393 × 852 触摸模拟视口点按中文首屏，在 1366 × 768 视口点击英文下载区。两次实际下载的文件均为 `qimi-1.1.0.apk`，21,493,582 字节，摘要均与签名安装验证一致。浏览器检查不替代 Android 真机测试。发布证据保存在本机 `output/verification/release-1.1.0/`，包括 `web-check/runs/`、`site-readback/verification.json` 和 `edge-download-proof.json`。本次记录仅更新文档，不改变签名包、版本标签或主页文件。

@@ -21,7 +21,7 @@
 | 系统备份与迁移排除 | 配置已检查，实测未完成 | 无 INTERNET、禁备份及两代排除规则；当前 `bmgr` disabled 不能证明云备份或 D2D 排除有效 |
 | 后续 S2–S6 | 未实现 | 备份恢复、其他登录方式、整理、历史管理、生物识别和自动填充等按路线推进 |
 | Git、远程、推送、发布 | 1.1.0 已公开，标为 Latest | [版本标签](https://github.com/chenzhiyong1994/qimi/tree/v1.1.0)与签名版源码对应 `ca3320a1cabeb28713b19dae0e9fd0f4fdbadb56`。3 个公开附件匿名回读一致，下载 APK 已复查签名。[发布记录](open-source.md) |
-| 开源展示与项目主页 | 1.1.0 双语主页已完成本地验证 | 采用 4 张白瓷版真实画面和新版[宣传封面](../assets/promo/README.md)，检查了双语切换、下载地址和 24 组响应式布局。部署记录见[开源展示](open-source.md) |
+| 开源展示与项目主页 | [1.1.0 双语主页](https://chenzhiyong1994.github.io/qimi/)已上线 | [Pages 部署](https://github.com/chenzhiyong1994/qimi/actions/runs/53044652628)成功。9 个线上文件与本地一致，中英文 24 组画面与本地一致。实点首屏和下载区均获得已签名 1.1.0 APK。[完整记录](open-source.md#2027-01-01-白瓷版-110) |
 
 ## 验证证据入口
 
